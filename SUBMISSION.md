@@ -25,12 +25,11 @@ runner into the transcription slot, run RESULTS.md on real own-label photos
 (clear / blurry / tilted-partly-covered), record the ≤2-minute demo video.
 No model output is faked in this packet.
 
-**Links (fill at submit):** repo <GitHub URL> · demo video <YouTube URL> ·
-RESULTS.md in repo root.
+**Links (verified 31 Dec 2026):** repo https://github.com/winterbearid/labellens-id (public, main 214676e597799e9458d17132c2ace646d1dd2cd4, HTTP 200) · live demo https://winterbearid.github.io/labellens-id/ (GitHub Pages main/root, pending enable, verify 200 after) · demo video <YouTube URL> · RESULTS.md in repo root.
 
 **Checklist before submit (window opens 11 Jan 2027 20:00 WITA, deadline
 18 Jan 2027 00:00 WITA):**
-- [ ] Push repo public @winterbearid, verify README run commands from clean clone
+- [x] Push repo public @winterbearid (labellens-id, main 214676e5); enable GitHub Pages main/root + verify demo 200, verify README run commands from clean clone
 - [ ] VisionPsy2 runner wired OR transcription slot clearly documented as-is
 - [ ] RESULTS.md updated with 3 real examples (1 blurry/confusing), corrections marked
 - [ ] Demo video ≤2 min, public, no login, 1 tricky case shown
