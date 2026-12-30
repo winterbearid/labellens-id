@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabelLens ID — offline expiry &amp; allergen checker</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+  main{max-width:880px;margin:0 auto;padding:20px}
+  h1{font-size:1.6rem;margin:.2em 0} .sub{color:#94a3b8}
+  section{background:#1e293b;border-radius:12px;padding:16px;margin:14px 0}
+  canvas{max-width:100%;border-radius:8px;background:#fff}
+  label{display:block;margin:8px 0 4px;color:#cbd5e1}
+  input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;box-sizing:border-box}
+  button{background:#0ea5e9;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-size:1rem;cursor:pointer;margin:6px 6px 0 0}
+  button.secondary{background:#334155}
+  .chip{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px;border:1px solid #475569}
+  .warn{color:#fbbf24}.bad{color:#f87171}.good{color:#4ade80}
+  li{margin:4px 0} code{background:#0f172a;padding:2px 6px;border-radius:6px}
+  .honest{border-left:4px solid #f59e0b;padding-left:10px;color:#fde68a}
+</style>
+</head>
+<body>
+<main>
+  <h1>🔎 LabelLens ID</h1>
+  <p class="sub">Offline expiry &amp; allergen checker for Indonesian household labels.
+  Photos never leave this device. Built for the VisionPsy hackathon (Track 01 Everyday apps).</p>
+  <p class="honest">Honest scope: this demo runs a deterministic vision pipeline in your browser
+  (image metadata, dominant colors, edge/texture, blur &amp; exposure checks) plus a strict
+  date/allergen validator. It does <b>not</b> do OCR and does not pretend to be a neural network.
+  You transcribe (or correct) the label text; the agent validates it and refuses to guess.
+  An on-device VisionPsy2 model can fill the same fields when available — see README.</p>
+
+  <section>
+    <h2>1. See — pick or generate a label photo</h2>
+    <input type="file" id="file" accept="image/*">
+    <button class="secondary" id="sample">Use synthetic sample label</button>
+    <p><canvas id="cv" width="640" height="400"></canvas></p>
+    <div id="vision"></div>
+  </section>
+
+  <section>
+    <h2>2. Transcribe / correct (human in the loop)</h2>
+    <label>Product name <input type="text" id="product" placeholder="e.g. Susu Kotak Contoh 250ml"></label>
+    <label>Expiry as printed <input type="text" id="expiry" placeholder="e.g. 18 Jan 2027 / 18/01/2027 / EXP 01/2027"></label>
+    <label>Ingredients / allergen line <input type="text" id="ingredients" placeholder="e.g. susu sapi, gula, kacang tanah"></label>
+    <label>Batch (optional) <input type="text" id="batch" placeholder="e.g. B123"></label>
+    <label>Allergens you care about (comma ids: peanut,milk,egg,soy,gluten,fish,shellfish,sesame,tree_nut)
+      <input type="text" id="allergens" placeholder="milk, peanut"></label>
+    <button id="run">Run agent</button>
+  </section>
+
+  <section>
+    <h2>3. Agent result</h2>
+    <div id="result">No run yet.</div>
+  </section>
+  <p class="sub">@winterbearid · LabelLens ID · deterministic core, zero paid APIs</p>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
